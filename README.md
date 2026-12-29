@@ -116,7 +116,7 @@ flowchart LR
 ### Install
 
 ```powershell
-git clone https://github.com/USERNAME/ai-video-production-pipeline.git
+git clone https://github.com/Hussam3471/ai-video-production-pipeline.git
 cd ai-video-production-pipeline
 .\SETUP_LAPTOP.bat          # or: powershell -ExecutionPolicy Bypass -File setup_laptop.ps1
 ```
@@ -207,4 +207,4 @@ modes, speech modes, word ceilings, tagging rules and trim flags. Generation set
 
 ## Author
 
-Hussam Orabi — [GitHub](https://github.com/USERNAME) · [LinkedIn](LINKEDIN_URL)
+Hussam Orabi — [GitHub](https://github.com/Hussam3471) · [LinkedIn](https://www.linkedin.com/in/hussam-orabi-947a31197/)
