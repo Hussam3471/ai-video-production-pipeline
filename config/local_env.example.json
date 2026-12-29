@@ -1,0 +1,12 @@
+{
+    "laptop_name": "MY-MACHINE",
+    "studio_root": "C:\\flow-science-studio",
+    "python_bin": "C:\\Path\\To\\python.exe",
+    "ffmpeg_bin": "C:\\Path\\To\\ffmpeg.exe",
+    "node_bin": "C:\\Program Files\\nodejs\\node.exe",
+    "chrome_bin": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "chrome_cdp_url": "http://127.0.0.1:9333",
+    "chrome_mcp_js": "C:\\Path\\To\\npm\\node_modules\\chrome-devtools-mcp\\build\\src\\index.js",
+    "shared_export_dir": "",
+    "configured_at": "2026-01-01T00:00:00+00:00"
+}

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Lint & smoke-test (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Byte-compile all scripts
+        run: python -m py_compile scripts/*.py
+
+      - name: Ruff
+        run: ruff check scripts --select E,F,W,B --ignore E501
+
+      - name: Validate JSON config
+        run: python -c "import json,glob; [json.load(open(p, encoding='utf-8-sig')) for p in glob.glob('config/*.json')]; print('JSON OK')"
+
+      - name: CLI help smoke test
+        run: |
+          for s in assemble_episode qa_episode_videos validate_episode_prompts stage_downloaded_videos stage_temp_uploads ensure_clean_chrome make_demo_episode verify_studio_health; do
+            python scripts/$s.py --help > /dev/null
+          done
+
+      - name: Health check
+        run: python scripts/verify_studio_health.py
+
+      - name: End-to-end render with synthetic clips
+        run: |
+          python scripts/make_demo_episode.py demo-episode --with-pre-videos --with-music
+          python scripts/qa_episode_videos.py episodes/demo-episode
+          python scripts/assemble_episode.py episodes/demo-episode --resolution 720p
+          test -s episodes/demo-episode/export/episode_final_master.mp4
+
+  powershell:
+    name: PowerShell parse check (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse all .ps1 files
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $failed = $true; $errors | ForEach-Object { Write-Error "$($_.Extent.File): $($_.Message)" } }
+          }
+          if ($failed) { exit 1 }
